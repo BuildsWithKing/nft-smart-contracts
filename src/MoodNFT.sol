@@ -6,21 +6,21 @@ import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 
 contract MoodNFT is ERC721 {
     // ====================================== Errors ===================================================
+    /// @notice Thrown when caller is not the token owner or the approved.
     error MoodNFT__OnlyNFTOwnerAndApprovedCanFlipMood(uint256 tokenId);
     // ====================================== Enums ====================================================
-
     enum Mood {
         HAPPY,
         SAD
     }
     // ===================================== State Variables ===========================================
     /// @notice Records the total token in existence.
-
     uint256 private s_tokenCounter;
 
     string private s_sadSvgImageURI;
     string private s_happySvgImageURI;
 
+    /// @notice Maps tokenId to mood. 
     mapping(uint256 tokenId => Mood) private s_tokenIdToMood;
 
     // ====================================== Constructor ===============================================
@@ -35,7 +35,7 @@ contract MoodNFT is ERC721 {
         s_tokenCounter = 0;
     }
     // ======================================= Internal Pure functions ===================================
-
+    /// @notice Returns the base URI. 
     function _baseURI() internal pure override returns (string memory) {
         return "data:application/json;base64,";
     }
